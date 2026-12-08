@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberSafe | Security Assessment Lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>🛡 CyberSafe</h2>
+    <p>Security Scope, Asset Inventory & Threat Modelling Lab</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#scope">Scope</a>
+    <a href="#assets">Assets</a>
+    <a href="#flow">Data Flow</a>
+    <a href="#lab">Practical Lab</a>
+    <a href="#threats">STRIDE</a>
+    <a href="#rules">Rules</a>
+</nav>
+
+<section id="home" class="hero">
+    <h1>Cybersecurity Assessment Dashboard</h1>
+    <p>A local educational environment for security testing and threat modelling.</p>
+    <span class="status">LOCAL LAB ENVIRONMENT</span>
+</section>
+
+<section id="scope">
+    <h2>1. Legal Scope & Authorization</h2>
+    <div class="card">
+        <h3>Project Objective</h3>
+        <p>Assess a fictional task management application, identify security risks and demonstrate safe security testing techniques.</p>
+
+        <h3>Authorized Scope</h3>
+        <ul>
+            <li>CyberSafe application running locally on this computer.</li>
+            <li>Manual testing using fictional information.</li>
+            <li>Input validation and access-control demonstrations.</li>
+            <li>Review of locally created source code.</li>
+        </ul>
+
+        <h3>Out of Scope</h3>
+        <ul>
+            <li>Public websites and external IP addresses.</li>
+            <li>Third-party applications and networks.</li>
+            <li>Real user accounts and personal information.</li>
+            <li>Destructive attacks and denial-of-service testing.</li>
+        </ul>
+
+        <p><b>Authorization status:</b> Proposed self-contained academic lab scope. Supervisor approval is required before representing this as a formally authorized external engagement.</p>
+    </div>
+</section>
+
+<section id="assets">
+    <h2>2. Asset Inventory</h2>
+    <div class="card">
+        <table>
+            <tr><th>Asset</th><th>Information</th><th>Classification</th><th>Priority</th></tr>
+            <tr><td>User Account</td><td>Username and password verifier</td><td>Confidential</td><td>High</td></tr>
+            <tr><td>Task Records</td><td>Task title and description</td><td>Internal</td><td>Medium</td></tr>
+            <tr><td>Session</td><td>Session information</td><td>Confidential</td><td>High</td></tr>
+            <tr><td>Application</td><td>Source code</td><td>Internal</td><td>Medium</td></tr>
+            <tr><td>Audit Logs</td><td>Activity records</td><td>Internal</td><td>Medium</td></tr>
+            <tr><td>Browser Storage</td><td>Locally saved task data</td><td>Internal</td><td>Medium</td></tr>
+        </table>
+    </div>
+</section>
+
+<section id="flow">
+    <h2>3. Data Flow Diagram</h2>
+    <div class="card flow">
+        <div>User</div><span>→</span>
+        <div>Browser</div><span>→</span>
+        <div>Application</div><span>→</span>
+        <div>Local Storage</div>
+    </div>
+    <div class="card">
+        <h3>Trust Boundaries</h3>
+        <p><b>TB1:</b> User to browser – user input is untrusted.</p>
+        <p><b>TB2:</b> Browser to application – input must be validated.</p>
+        <p><b>TB3:</b> Application to local storage – stored data may be modified or exposed.</p>
+        <p><b>TB4:</b> Browser to device – other users of the device may access locally stored information.</p>
+    </div>
+</section>
+
+<section id="lab">
+    <h2>4. Practical Security Testing Lab</h2>
+    <div class="card">
+        <h3>Test 1: Input Validation</h3>
+        <p>Enter a task name. The application checks whether the input is empty or too long.</p>
+        <input type="text" id="taskInput" placeholder="Enter a sample task">
+        <button onclick="testInput()">Test Input</button>
+        <p id="inputResult" class="result">Waiting for test...</p>
+    </div>
+
+    <div class="card">
+        <h3>Test 2: Access Control Simulation</h3>
+        <p>Simulate access to a fictional administrator-only area.</p>
+        <select id="userRole">
+            <option value="user">Normal User</option>
+            <option value="admin">Administrator</option>
+        </select>
+        <button onclick="testAccess()">Check Access</button>
+        <p id="accessResult" class="result">Waiting for test...</p>
+    </div>
+
+    <div class="card">
+        <h3>Test 3: Data Storage Inspection</h3>
+        <p>Save a fictional sample task in browser local storage and inspect the stored record.</p>
+        <button onclick="saveSample()">Save Sample Data</button>
+        <button onclick="inspectData()">Inspect Stored Data</button>
+        <button onclick="clearSample()">Clear Sample Data</button>
+        <pre id="storageResult">No test performed yet.</pre>
+    </div>
+
+    <div class="card">
+        <h3>Test Evidence Log</h3>
+        <ul id="testLog">
+            <li>No tests performed yet.</li>
+        </ul>
+    </div>
+</section>
+
+<section id="threats">
+    <h2>5. STRIDE Threat Model</h2>
+    <div class="card">
+        <table>
+            <tr><th>Category</th><th>Possible Threat</th><th>Risk</th><th>Mitigation</th></tr>
+            <tr><td>Spoofing</td><td>Account impersonation</td><td>High</td><td>Strong authentication and MFA</td></tr>
+            <tr><td>Tampering</td><td>Unauthorized task modification</td><td>Medium</td><td>Input validation and ownership checks</td></tr>
+            <tr><td>Repudiation</td><td>Untraceable user activity</td><td>Medium</td><td>Secure audit logging</td></tr>
+            <tr><td>Information Disclosure</td><td>Exposure of stored information</td><td>High</td><td>Data encryption and access controls</td></tr>
+            <tr><td>Denial of Service</td><td>Excessive resource consumption</td><td>Medium</td><td>Rate limits and resource limits</td></tr>
+            <tr><td>Elevation of Privilege</td><td>Unauthorized administrator access</td><td>High</td><td>Role-based access control</td></tr>
+        </table>
+    </div>
+
+    <div class="card">
+        <h3>Ranked Mitigations</h3>
+        <ol>
+            <li>High: Strong authentication and authorization.</li>
+            <li>High: Protect confidential data and sessions.</li>
+            <li>Medium: Validate and sanitize user input.</li>
+            <li>Medium: Maintain secure audit logs.</li>
+            <li>Medium: Apply resource limits and monitoring.</li>
+        </ol>
+    </div>
+</section>
+
+<section id="rules">
+    <h2>6. Rules of Engagement</h2>
+    <div class="card">
+        <h3>Permitted Activities</h3>
+        <ul>
+            <li>Review local application code.</li>
+            <li>Use fictional information.</li>
+            <li>Perform controlled local demonstrations.</li>
+            <li>Record test results and observations.</li>
+        </ul>
+
+        <h3>Prohibited Activities</h3>
+        <ul>
+            <li>Testing systems without permission.</li>
+            <li>Attacking public websites or networks.</li>
+            <li>Stealing credentials or personal information.</li>
+            <li>Destructive testing or service disruption.</li>
+        </ul>
+
+        <h3>Stop Conditions</h3>
+        <p>Stop testing if an unintended system is affected, sensitive data is exposed, the application becomes unstable, or testing exceeds the approved scope.</p>
+    </div>
+</section>
+
+<footer>
+    <p>CyberSafe | Prepared by Tarandeep Singh | Academic Demonstration</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

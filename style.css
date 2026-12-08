@@ -1,0 +1,208 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0b1120;
+    color: #e8eefc;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #111d33;
+    padding: 25px 8%;
+    border-bottom: 1px solid #263650;
+}
+
+header h2 {
+    color: #5ee6c1;
+}
+
+header p {
+    color: #9eabc1;
+    margin-top: 5px;
+}
+
+nav {
+    background: #17243b;
+    padding: 16px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #5ee6c1;
+}
+
+.hero {
+    text-align: center;
+    padding: 75px 20px;
+}
+
+.hero h1 {
+    font-size: 38px;
+    color: #5ee6c1;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #aab8ce;
+}
+
+.status {
+    display: inline-block;
+    margin-top: 25px;
+    background: #174b40;
+    color: #72f0cf;
+    padding: 9px 17px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+section {
+    padding: 40px 8%;
+    scroll-margin-top: 65px;
+}
+
+section h2 {
+    margin-bottom: 20px;
+    color: #5ee6c1;
+}
+
+.card {
+    background: #15223a;
+    padding: 25px;
+    border: 1px solid #2b3b58;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    margin: 15px 0 10px;
+}
+
+.card p, li {
+    color: #bdc9dc;
+    line-height: 1.8;
+}
+
+ul, ol {
+    padding-left: 25px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 13px;
+    border: 1px solid #34445f;
+    text-align: left;
+    font-size: 13px;
+}
+
+th {
+    color: #5ee6c1;
+}
+
+.flow {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.flow div {
+    background: #1e3650;
+    padding: 20px;
+    border-radius: 10px;
+    color: #5ee6c1;
+}
+
+.flow span {
+    color: #5ee6c1;
+    font-size: 25px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 7px;
+    border: 1px solid #40516d;
+    background: #0b1120;
+    color: white;
+}
+
+button {
+    padding: 11px 17px;
+    margin: 5px 5px 5px 0;
+    background: #1b9c82;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #14765f;
+}
+
+.result {
+    margin-top: 15px;
+    padding: 10px;
+    background: #0b1120;
+    border-radius: 6px;
+}
+
+#storageResult {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-top: 15px;
+    padding: 15px;
+    background: #0b1120;
+    border-radius: 7px;
+    color: #5ee6c1;
+}
+
+footer {
+    background: #111d33;
+    text-align: center;
+    padding: 25px;
+    color: #9eabc1;
+}
+
+@media(max-width: 700px) {
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    section {
+        padding: 30px 5%;
+    }
+}
+
